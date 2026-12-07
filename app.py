@@ -23,15 +23,29 @@ from dotenv import load_dotenv
 
 # -------------------- 2. LOAD ENVIRONMENT VARIABLES --------------------
 
-# Load API key and model name from the .env file.
+# Load API key and model name from the local .env file
 load_dotenv()
 
+# First, get API key from local environment
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
+# If not available locally, get it from Streamlit Cloud Secrets
+if not GEMINI_API_KEY:
+    try:
+        GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        GEMINI_API_KEY = None
+
+# Load Gemini model name
 GEMINI_MODEL = os.getenv(
     "GEMINI_MODEL",
     "gemini-3.8-flash"
 )
+
+# Check API key availability
+if not GEMINI_API_KEY:
+    st.error("Gemini API key not configured. Please add GEMINI_API_KEY to Streamlit Secrets.")
+    st.stop()
 
 
 # -------------------- 3. STREAMLIT PAGE CONFIGURATION --------------------
