@@ -705,13 +705,3 @@ st.divider()
 st.caption(
     "AI Resume Analyzer and Job Matcher "
 )
-
-import gradio as gr
-
-demo = gr.Interface(
-    fn=lambda name: f"Hello {name}",
-    inputs="text",
-    outputs="text"
-)
-
-demo.launch(share=True)
